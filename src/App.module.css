@@ -9,6 +9,26 @@
   text-align: center;
 }
 
+.search {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 24px;
+  padding: 10px 14px;
+  border: 1px solid #626b7a;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.empty {
+  margin: 0;
+  padding: 64px 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

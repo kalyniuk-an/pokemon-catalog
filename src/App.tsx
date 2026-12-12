@@ -10,6 +10,7 @@ type CatalogState =
 
 function App() {
   const [state, setState] = useState<CatalogState>({ status: 'loading' })
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -26,6 +27,15 @@ function App() {
 
     return () => controller.abort()
   }, [])
+
+  const searchTerm = query.trim()
+  const normalizedTerm = searchTerm.toLowerCase()
+  const matches =
+    state.status === 'success'
+      ? state.pokemon.filter(({ name }) =>
+          name.toLowerCase().includes(normalizedTerm),
+        )
+      : []
 
   return (
     <main className={styles.page}>
@@ -45,11 +55,28 @@ function App() {
       )}
 
       {state.status === 'success' && (
-        <ul className={styles.grid}>
-          {state.pokemon.map((pokemon) => (
-            <PokemonCard key={pokemon.id} pokemon={pokemon} />
-          ))}
-        </ul>
+        <>
+          <input
+            className={styles.search}
+            type="search"
+            aria-label="Search by name"
+            placeholder="Search by name"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+
+          {matches.length > 0 ? (
+            <ul className={styles.grid}>
+              {matches.map((pokemon) => (
+                <PokemonCard key={pokemon.id} pokemon={pokemon} />
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.empty} role="status">
+              No Pokémon found for “{searchTerm}”.
+            </p>
+          )}
+        </>
       )}
     </main>
   )
