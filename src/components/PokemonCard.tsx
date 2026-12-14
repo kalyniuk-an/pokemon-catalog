@@ -3,9 +3,10 @@ import styles from './PokemonCard.module.css'
 
 interface PokemonCardProps {
   pokemon: Pokemon
+  onSelect: (pokemon: Pokemon) => void
 }
 
-export function PokemonCard({ pokemon }: PokemonCardProps) {
+export function PokemonCard({ pokemon, onSelect }: PokemonCardProps) {
   const { id, name, types, imageUrl } = pokemon
 
   return (
@@ -18,7 +19,16 @@ export function PokemonCard({ pokemon }: PokemonCardProps) {
         )}
       </div>
       <span className={styles.number}>#{id}</span>
-      <h2 className={styles.name}>{name}</h2>
+      <h2 className={styles.name}>
+        <button
+          className={styles.open}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => onSelect(pokemon)}
+        >
+          {name}
+        </button>
+      </h2>
       <ul className={styles.types}>
         {types.map((type) => (
           <li key={type} className={styles.type}>

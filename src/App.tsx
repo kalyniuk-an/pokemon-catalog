@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchPokemonList, type Pokemon } from './api/pokemon'
 import { PokemonCard } from './components/PokemonCard'
+import { PokemonModal } from './components/PokemonModal'
 import { ThemeToggle } from './components/ThemeToggle'
 import styles from './App.module.css'
 
@@ -12,6 +13,7 @@ type CatalogState =
 function App() {
   const [state, setState] = useState<CatalogState>({ status: 'loading' })
   const [query, setQuery] = useState('')
+  const [selected, setSelected] = useState<Pokemon | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -70,7 +72,11 @@ function App() {
           {matches.length > 0 ? (
             <ul className={styles.grid}>
               {matches.map((pokemon) => (
-                <PokemonCard key={pokemon.id} pokemon={pokemon} />
+                <PokemonCard
+                  key={pokemon.id}
+                  pokemon={pokemon}
+                  onSelect={setSelected}
+                />
               ))}
             </ul>
           ) : (
@@ -79,6 +85,10 @@ function App() {
             </p>
           )}
         </>
+      )}
+
+      {selected && (
+        <PokemonModal pokemon={selected} onClose={() => setSelected(null)} />
       )}
     </main>
   )

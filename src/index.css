@@ -12,6 +12,9 @@
   --color-error-text: #8f1d1d;
   --color-error-surface: #fdecec;
   --color-error-border: #e5a3a3;
+  --backdrop-opacity: 50%;
+  --color-backdrop: rgb(0 0 0 / var(--backdrop-opacity));
+  --color-stat-bar: #3b6fd4;
 }
 
 :root[data-theme='dark'] {
@@ -28,12 +31,34 @@
   --color-error-text: #ffc9c9;
   --color-error-surface: #3b1a1d;
   --color-error-border: #8c4347;
+  --backdrop-opacity: 70%;
+  --color-stat-bar: #7ea6f5;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The backdrop does not cover the reserved scrollbar gutter, so the gutter gets
+   the colour of the dimmed page from the html background. */
+html:has(dialog:modal) {
+  overflow: hidden;
+  background: color-mix(
+    in srgb,
+    #000 var(--backdrop-opacity),
+    var(--color-page)
+  );
+}
+
+/* Covers the html background, or a short page would be dimmed twice. */
+html:has(dialog:modal) body {
+  min-height: 100vh;
 }
 
 body {

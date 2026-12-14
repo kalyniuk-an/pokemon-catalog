@@ -1,0 +1,194 @@
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 480px;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Drawn inside, because the dialog clips everything outside its edges. */
+.content:focus-visible {
+  outline: 3px solid var(--color-control-border);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+}
+
+.image {
+  display: block;
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.number {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.name {
+  margin: 4px 0 12px;
+  font-size: 24px;
+  text-transform: capitalize;
+}
+
+.types {
+  composes: types from './PokemonCard.module.css';
+}
+
+.type {
+  composes: type from './PokemonCard.module.css';
+}
+
+.species {
+  margin-top: 16px;
+}
+
+.species:empty {
+  display: none;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.spinner {
+  composes: spinner from '../App.module.css';
+}
+
+.error {
+  composes: error from '../App.module.css';
+}
+
+.genus {
+  margin: 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.description {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.facts {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+.label {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.value {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.section {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abilityName {
+  text-transform: capitalize;
+}
+
+.hidden {
+  color: var(--color-muted);
+}
+
+.stats {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  font-size: 14px;
+}
+
+.statValue {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-chip);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-stat-bar);
+}
