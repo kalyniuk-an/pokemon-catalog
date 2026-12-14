@@ -4,8 +4,8 @@
   align-items: center;
   padding: 16px;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px var(--color-card-shadow);
 }
 
 .imageBox {
@@ -26,13 +26,13 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #626b7a;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
 .number {
   margin-top: 12px;
-  color: #626b7a;
+  color: var(--color-muted);
   font-size: 14px;
 }
 
@@ -55,7 +55,7 @@
 .type {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #e8ebf0;
+  background: var(--color-chip);
   font-size: 13px;
   text-transform: capitalize;
 }

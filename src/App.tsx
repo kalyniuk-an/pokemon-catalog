@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchPokemonList, type Pokemon } from './api/pokemon'
 import { PokemonCard } from './components/PokemonCard'
+import { ThemeToggle } from './components/ThemeToggle'
 import styles from './App.module.css'
 
 type CatalogState =
@@ -39,6 +40,7 @@ function App() {
 
   return (
     <main className={styles.page}>
+      <ThemeToggle />
       <h1 className={styles.title}>Pokémon Catalog</h1>
 
       {state.status === 'loading' && (
